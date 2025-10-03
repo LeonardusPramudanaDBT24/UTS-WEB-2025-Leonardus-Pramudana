@@ -1,0 +1,49 @@
+{% extends "coop/base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Final Report Status</h2>
+
+  <h3>✅ Students Who Submitted</h3>
+  {% if students_with_reports %}
+    <ul class="list-group mb-4">
+      {% for student in students_with_reports %}
+        <li class="list-group-item">
+          {{ student.name }} ({{ student.NIM }})
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No students have submitted final reports yet.</p>
+  {% endif %}
+
+  <h3>❌ Students Without Reports</h3>
+  {% if students_without_reports %}
+    <ul class="list-group mb-4">
+      {% for student in students_without_reports %}
+        <li class="list-group-item">
+          {{ student.name }} ({{ student.NIM }})
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>All students submitted final reports!</p>
+  {% endif %}
+
+  <h3>📄 All Final Reports</h3>
+  {% if reports %}
+    <ul class="list-group">
+      {% for r in reports %}
+        <li class="list-group-item">
+          {{ r.student.name }} - Submitted at: {{ r.submitted_at }}
+          | <a href="{{ r.report_file.url }}" target="_blank">Download Report</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No reports uploaded yet.</p>
+  {% endif %}
+
+  <hr>
+  <a href="#" onclick="window.print()" class="btn btn-primary mt-3">Download/Print Status</a>
+</div>
+{% endblock %}

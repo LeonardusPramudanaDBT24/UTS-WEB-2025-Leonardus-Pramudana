@@ -1,0 +1,13 @@
+{% extends "coop/base.html" %}
+{% block content %}
+<h2>Supervisor Evaluation</h2>
+
+{% if evaluation %}
+    <p><strong>Supervisor:</strong> {{ evaluation.supervisor_name }}</p>
+    <p><strong>Score:</strong> {{ evaluation.score }}/100</p>
+    <p><strong>Comments:</strong> {{ evaluation.comments }}</p>
+    <p><em>Submitted on {{ evaluation.submitted_at }}</em></p>
+{% else %}
+    <p>No evaluation has been submitted yet.</p>
+{% endif %}
+{% endblock %}

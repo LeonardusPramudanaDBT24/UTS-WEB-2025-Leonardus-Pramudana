@@ -1,0 +1,61 @@
+{% extends "coop/auth_base.html" %}
+{% block content %}
+
+<div class="logo-container">
+    <img src="https://www.prasetiyamulya.ac.id/wp-content/uploads/2020/01/Logo-Universitas-Prasetiya-Mulya.png" 
+         alt="Prasmul Logo" class="logo">
+</div>
+
+<div class="login-wrapper">
+    <div class="login-image">
+        <img src="https://i.pinimg.com/736x/2b/64/d0/2b64d07177c1beb66ea3215159d58d72.jpg" alt="Login Illustration">
+    </div>
+
+    <div class="login-card shadow">
+        <h2>Welcome back to <span class="coop-title">COOP!</span></h2>
+        <p class="subtitle">Let’s get you logged in!</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope icon"></i>
+                <input type="email" name="username" placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-key icon"></i>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <i class="fa-solid fa-eye-slash toggle" onclick="togglePassword()"></i>
+            </div>
+
+            <div class="text-end">
+                <a href="{% url 'password_reset' %}" class="forgot-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn-login">Login</button>
+        </form>
+
+        <p class="register-text">
+            Don’t have an account? <a href="{% url 'register' %}">Register</a>
+        </p>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const pwd = document.getElementById("password");
+    const toggleIcon = document.querySelector(".toggle");
+
+    if (pwd.type === "password") {
+        pwd.type = "text";
+        toggleIcon.classList.remove("fa-eye-slash");
+        toggleIcon.classList.add("fa-eye");
+    } else {
+        pwd.type = "password";
+        toggleIcon.classList.remove("fa-eye");
+        toggleIcon.classList.add("fa-eye-slash");
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "coop/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+<aside class="sidebar">
+    <div class="sidebar-menu">
+        <a href="{% url 'job_posts' %}" class="menu-item">
+            <i class="fa-solid fa-list-ul"></i> View Job Posts
+        </a>
+        <a href="{% url 'internship_confirmation' %}" class="menu-item">
+            <i class="fa-solid fa-spinner"></i> Confirm Internship
+        </a>
+        <a href="{% url 'final_report' %}" class="menu-item">
+            <i class="fa-solid fa-file-waveform"></i> Submit Final Report
+        </a>
+        <a href="{% url 'progress_report' %}" class="menu-item">
+            <i class="fa-solid fa-file-contract"></i> Submit Progress Report
+        </a>
+        <a href="{% url 'supervisor_evaluation' %}" class="menu-item">
+            <i class="fa-solid fa-chart-line"></i> View Supervisor Evaluation
+        </a>
+    </div>
+    <form action="{% url 'logout' %}" method="post" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit" class="nav-link logout-link">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+        </button>
+    </form>
+</aside>
+
+<main class="dashboard-main">
+
+    <div class="top-bar">
+        <div class="user-info">
+            <div class="user-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="user-details">
+                <strong>{{ student.user.first_name|default:student.user.username }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="welcome-card">
+        Welcome back, <span class="highlight">{{ student.user.first_name|default:student.user.username }}</span>
+        <p>Let’s see if you missed anything!</p>
+    </div>
+
+    <div class="status-section">
+        <h3>Your status:</h3>
+        <ul>
+            <li>
+                <strong>Internship:</strong> 
+                {% if internship %}
+                    ✅ Confirmed at {{ internship.company_name }} (Supervisor: {{ internship.supervisor_name }})
+                {% else %}
+                    ❌ Pending – please confirm your internship.
+                {% endif %}
+            </li>
+
+            <li>
+                <strong>Job Application:</strong> 
+                {% if application_status == "Not Applied" %}
+                    ❌ Has not applied <a href="{% url 'job_posts' %}">Apply Now</a>
+                {% elif application_status == "pending" %}
+                    ⏳ Pending
+                {% elif application_status == "accepted" %}
+                    ✅ Accepted
+                {% elif application_status == "rejected" %}
+                    ❌ Rejected <a href="{% url 'job_posts' %}">Apply Again</a>
+                {% endif %}
+            </li>
+
+            <li>
+                <strong>Progress Reports:</strong>
+                {% if reports %}
+                    📄 You submitted {{ reports.count }} report(s).
+                {% else %}
+                    ❌ None submitted yet.
+                {% endif %}
+            </li>
+
+            <li>
+                <strong>Final Report:</strong>
+                {% if final_report %}
+                    ✅ Submitted on {{ final_report.submitted_at }}
+                {% else %}
+                    ❌ Pending
+                {% endif %}
+            </li>
+
+            <li>
+                <strong>Supervisor Evaluation:</strong>
+                {% if evaluation %}
+                    ✅ Submitted – Score: {{ evaluation.score }}
+                {% else %}
+                    ⚠️ Awaiting supervisor evaluation.
+                {% endif %}
+            </li>
+
+            <li>
+                <strong>Certificate:</strong>
+                {% if internship and reports and final_report and evaluation %}
+                    <a href="{% url 'certificate' %}" class="btn-certificate">🎓 Download Certificate</a>
+                {% else %}
+                    <em>Available after completing all requirements.</em>
+                {% endif %}
+            </li>
+        </ul>
+    </div>
+</main>
+
+</div>
+{% endblock %}

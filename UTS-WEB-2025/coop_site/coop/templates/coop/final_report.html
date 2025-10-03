@@ -1,0 +1,16 @@
+{% extends "coop/base.html" %}
+{% block content %}
+<h2>Final Report</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Submit Final Report</button>
+</form>
+
+{% if report %}
+    <hr>
+    <p>Submitted on {{ report.submitted_at }}</p>
+    <a href="{{ report.report_file.url }}" target="_blank">View Submitted Report</a>
+{% endif %}
+{% endblock %}

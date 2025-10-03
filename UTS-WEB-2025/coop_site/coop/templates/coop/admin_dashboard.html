@@ -1,0 +1,78 @@
+{% extends "coop/base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h2 class="mb-3">Admin Dashboard</h2>
+    <p class="text-muted">Welcome, <strong>{{ user.username }}</strong> (Admin)</p>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📌 Internship Confirmations</h5>
+                    <p>✅ Confirmed: <strong>{{ confirmed }}</strong></p>
+                    <p>❌ Unconfirmed: <strong>{{ unconfirmed }}</strong></p>
+                    <a href="{% url 'internship_status' %}" class="btn btn-outline-primary btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">💼 Job Applications</h5>
+                    <p>Total applications: <strong>{{ job_applications.count }}</strong></p>
+                    <a href="{% url 'job_posts' %}" class="btn btn-outline-primary btn-sm">View Job Posts</a>
+                    <a href="{% url 'job_post_create' %}" class="btn btn-success btn-sm">Add Job Post</a>
+                </div>
+            </div>
+        </div>
+            
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📖 Progress Reports</h5>
+                    <p>Total submitted: <strong>{{ progress_reports.count }}</strong></p>
+                    <a href="{% url 'progress_status' %}" class="btn btn-outline-primary btn-sm">View Status</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📘 Final Reports</h5>
+                    <p>Total submitted: <strong>{{ final_reports.count }}</strong></p>
+                    <a href="{% url 'final_report_status' %}" class="btn btn-outline-primary btn-sm">View Status</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📝 Supervisor Evaluations</h5>
+                    <p>Total submitted: <strong>{{ evaluations.count }}</strong></p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{% url 'evaluation_status' %}" class="btn btn-outline-primary btn-sm">View Status</a>
+                        <a href="{% url 'evaluation_export' %}" class="btn btn-outline-secondary btn-sm">Export</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">⚡ Admin Actions</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{% url 'send_internship_reminders' %}" class="btn btn-warning btn-sm">Send Internship Reminders</a>
+                        <a href="{% url 'send_evaluation_requests' %}" class="btn btn-info btn-sm">Send Evaluation Requests</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

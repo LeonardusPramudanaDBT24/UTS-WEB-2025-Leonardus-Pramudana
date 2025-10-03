@@ -1,0 +1,12 @@
+{% extends "coop/base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Evaluate {{ student.name }} ({{ student.NIM }})</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Save Evaluation</button>
+    <a href="{% url 'evaluation_status' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

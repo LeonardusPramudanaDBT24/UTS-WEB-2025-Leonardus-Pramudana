@@ -1,0 +1,17 @@
+{% extends "coop/auth_base.html" %}
+{% block content %}
+<div class="register-wrapper">
+    <div class="register-card">
+        <h2>Student Registration</h2>
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-login">Register</button>
+        </form>
+
+        <p class="login-text">
+            Remember your account? <a href="{% url 'login' %}">Back to Log in</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

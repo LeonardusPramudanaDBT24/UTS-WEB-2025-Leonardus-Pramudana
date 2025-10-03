@@ -1,0 +1,39 @@
+{% extends "coop/base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Supervisor Evaluation Results</h2>
+  <p>Download or print this page to send to Kaprodi and Mentor.</p>
+
+  {% if evaluations %}
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>NIM</th>
+          <th>Major</th>
+          <th>Supervisor</th>
+          <th>Score</th>
+          <th>Comments</th>
+          <th>Submitted At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for eval in evaluations %}
+          <tr>
+            <td>{{ eval.student.name }}</td>
+            <td>{{ eval.student.NIM }}</td>
+            <td>{{ eval.student.major }}</td>
+            <td>{{ eval.supervisor_name }}</td>
+            <td>{{ eval.score }}/100</td>
+            <td>{{ eval.comments }}</td>
+            <td>{{ eval.submitted_at }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <button onclick="window.print()" class="btn btn-primary">Print / Download as PDF</button>
+  {% else %}
+    <p>No evaluations submitted yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

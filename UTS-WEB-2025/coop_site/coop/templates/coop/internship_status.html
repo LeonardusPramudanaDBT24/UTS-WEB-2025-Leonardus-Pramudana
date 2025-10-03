@@ -1,0 +1,32 @@
+{% extends "coop/base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Internship Confirmation Status</h2>
+
+  <h3>✅ Confirmed Students</h3>
+  {% if confirmed_students %}
+    <ul class="list-group mb-4">
+      {% for student in confirmed_students %}
+        <li class="list-group-item">
+          {{ student.name }} ({{ student.NIM }}) - {{ student.major }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No students have confirmed internships yet.</p>
+  {% endif %}
+
+  <h3>❌ Unconfirmed Students</h3>
+  {% if unconfirmed_students %}
+    <ul class="list-group">
+      {% for student in unconfirmed_students %}
+        <li class="list-group-item">
+          {{ student.name }} ({{ student.NIM }}) - {{ student.major }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>All students have confirmed internships!</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "coop/base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2>Supervisor Evaluation Status</h2>
+
+  <h3>✅ Submitted</h3>
+  {% if submitted %}
+    <ul class="list-group mb-4">
+      {% for eval in submitted %}
+        <li class="list-group-item">
+          {{ eval.student.name }} ({{ eval.student.NIM }}) - 
+          {{ eval.supervisor_name }} | Score: {{ eval.score }}/100
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No evaluations submitted yet.</p>
+  {% endif %}
+
+  <h3>❌ Not Submitted</h3>
+  {% if not_submitted %}
+    <ul class="list-group">
+      {% for student in not_submitted %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          {{ student.name }} ({{ student.NIM }}) - {{ student.major }}
+          <a href="{% url 'evaluate_student' student.id %}" class="btn btn-sm btn-success">
+            Evaluate
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>All supervisors have submitted evaluations!</p>
+  {% endif %}
+
+  <hr>
+  <a href="#" onclick="window.print()" class="btn btn-primary mt-3">Download/Print Results</a>
+</div>
+{% endblock %}
